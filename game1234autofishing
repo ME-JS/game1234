@@ -1,3 +1,38 @@
+local Players = game:GetService("Players")
+local TeleportService = game:GetService("TeleportService")
+local lp = Players.LocalPlayer
+
+local payload = [=[
+loadstring(game:HttpGet("https://raw.githubusercontent.com/ME-JS/game1234/refs/heads/main/game1234autofishing"))()
+]=]
+
+local qot
+if type(syn) == "table" and type(syn.queue_on_teleport) == "function" then
+    qot = syn.queue_on_teleport
+elseif type(queue_on_teleport) == "function" then
+    qot = queue_on_teleport
+elseif type(fluxus) == "table" and type(fluxus.queue_on_teleport) == "function" then
+    qot = fluxus.queue_on_teleport
+elseif type(krnl) == "table" and type(krnl.queue_on_teleport) == "function" then
+    qot = krnl.queue_on_teleport
+end
+
+if type(clear_teleport_queue) == "function" then
+    pcall(clear_teleport_queue)
+elseif type(syn) == "table" and type(syn.clear_teleport_queue) == "function" then
+    pcall(syn.clear_teleport_queue)
+end
+
+if qot then
+    pcall(qot, payload)
+end
+
+local opts = Instance.new("TeleportOptions")
+opts.ShouldReserveServer = false
+
+pcall(function()
+    TeleportService:TeleportAsync(game.PlaceId, {lp}, opts)
+end)
 local places = {
     [12253922014] = "主服务器",
     [115564264181483] = "地下室",
