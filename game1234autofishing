@@ -1,0 +1,82 @@
+local places = {
+    [12253922014] = "主服务器",
+    [115564264181483] = "地下室",
+    [73603992722004] = "白球",
+    [76672070995542] = "铁锈岛",
+    [96692047040639] = "铁锈湖",
+}
+
+local Players = game:GetService("Players")
+local TeleportService = game:GetService("TeleportService")
+local lp = Players.LocalPlayer
+
+local function goPlace(id)
+    pcall(function()
+        TeleportService:Teleport(id, lp)
+    end)
+end
+
+local current = places[game.PlaceId]
+
+if current == "主服务器" then
+    local knob = workspace:FindFirstChild("doorknob", true)
+    local cd = knob and knob:FindFirstChildOfClass("ClickDetector")
+    if cd then
+        fireclickdetector(cd)
+    end
+elseif current == "地下室" then
+    local targetPos = Vector3.new(-4.916624069213867, 21.99991798400879, 13.652481079101562)
+    local eps = 0.5
+    for _, v in ipairs(workspace:GetDescendants()) do
+        if v:IsA("BasePart") and v.Name == "yep" and (v.Position - targetPos).Magnitude <= eps then
+            local cd = v:FindFirstChildOfClass("ClickDetector")
+            if cd then
+                fireclickdetector(cd)
+            end
+            break
+        end
+    end
+elseif current == "白球" then
+    local anchor = Vector3.new(-0.0000029802322387695312, 24.9998779296875, 7.5634613037109375)
+    task.spawn(function()
+        while task.wait(1) do
+            local char = lp.Character
+            if not char then continue end
+            local hrp = char:FindFirstChild("HumanoidRootPart")
+            if hrp then
+                hrp.CFrame = CFrame.new(anchor)
+            end
+        end
+    end)
+elseif current == "铁锈岛" then
+    local trap = workspace:FindFirstChild("Trapdoor", true)
+    if trap then
+        trap:Destroy()
+    end
+    local pos = Vector3.new(124.85000610351562, 2135.7001953125, 144.15017700195312)
+    local char = lp.Character or lp.CharacterAdded:Wait()
+    local hrp = char:WaitForChild("HumanoidRootPart")
+    hrp.CFrame = CFrame.new(pos)
+    task.spawn(function()
+        while task.wait(5) do
+            local c = lp.Character
+            if not c then continue end
+            local h = c:FindFirstChild("HumanoidRootPart")
+            if h then
+                h.CFrame = CFrame.new(pos)
+            end
+        end
+    end)
+elseif current == "铁锈湖" then
+    local pos = Vector3.new(0, 0, 0)
+    task.spawn(function()
+        while task.wait(1) do
+            local c = lp.Character
+            if not c then continue end
+            local h = c:FindFirstChild("HumanoidRootPart")
+            if h then
+                h.CFrame = CFrame.new(pos)
+            end
+        end
+    end)
+end
